@@ -1,0 +1,95 @@
+---
+layout: compress
+---
+
+{% include base_path %}
+
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+
+  <body>
+
+    {% include browser-upgrade.html %}
+    {% include masthead.html %}
+
+    {{ content }}
+
+    <div class="page__footer">
+      <footer>
+        {% include footer/custom.html %}
+        {% include footer.html %}
+      </footer>
+    </div>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-to-top" aria-label="Scroll to top">
+      <i class="fas fa-chevron-up"></i>
+    </button>
+
+    {% include scripts.html %}
+
+    <script>
+    (function() {
+      /* Glassmorphism nav on scroll */
+      var masthead = document.querySelector('.masthead');
+      if (masthead) {
+        window.addEventListener('scroll', function() {
+          if (window.scrollY > 20) {
+            masthead.classList.add('scrolled');
+          } else {
+            masthead.classList.remove('scrolled');
+          }
+        });
+      }
+
+      /* Scroll-triggered fade-in animations */
+      var fadeEls = document.querySelectorAll('.fade-in, .fade-in-left, .stagger-children');
+      if (fadeEls.length > 0 && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-ready');
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+        fadeEls.forEach(function(el) { observer.observe(el); });
+      } else {
+        /* Fallback: just show everything */
+        fadeEls.forEach(function(el) { el.classList.add('visible'); });
+      }
+
+      /* Scroll to top button */
+      var scrollBtn = document.querySelector('.scroll-to-top');
+      if (scrollBtn) {
+        window.addEventListener('scroll', function() {
+          if (window.scrollY > 400) {
+            scrollBtn.classList.add('show');
+          } else {
+            scrollBtn.classList.remove('show');
+          }
+        });
+        scrollBtn.addEventListener('click', function() {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      /* Abstract toggle for research papers */
+      document.querySelectorAll('.abstract-toggle').forEach(function(toggle) {
+        toggle.addEventListener('click', function() {
+          var abstract = this.parentElement.querySelector('.paper-abstract');
+          if (abstract) {
+            abstract.classList.toggle('open');
+            this.textContent = abstract.classList.contains('open') ? 'Hide abstract' : 'Show abstract';
+          }
+        });
+      });
+    })();
+    </script>
+
+  </body>
+</html>

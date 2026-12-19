@@ -1,0 +1,20 @@
+# main links (add an entry here for each new page)
+main:
+
+- title: "Home"
+  url: /
+
+- title: "Publications"
+  url: /publications/
+
+- title: "In Progress"
+  url: /research/
+
+- title: "Supplementary Materials"
+  url: /supplementary-materials/
+
+- title: "Teaching"
+  url: /teaching/
+
+- title: "Research Advice"
+  url: /research-advice/

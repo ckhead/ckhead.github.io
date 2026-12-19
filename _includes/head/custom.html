@@ -1,0 +1,261 @@
+{% include base_path %}
+
+<!-- start custom head snippets -->
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<!-- Animate on scroll -->
+<style>
+  /* Scroll-triggered fade-in animations — only hide when JS is ready */
+  .js-ready .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fade-in.visible {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+  .js-ready .fade-in-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fade-in-left.visible {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+
+  /* Stagger children */
+  .js-ready .stagger-children > * {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .stagger-children.visible > *:nth-child(1) { transition-delay: 0.05s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(2) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(3) { transition-delay: 0.15s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(4) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(5) { transition-delay: 0.25s; opacity: 1; transform: translateY(0); }
+  .stagger-children.visible > *:nth-child(6) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+
+  /* Glassmorphism nav on scroll */
+  .masthead.scrolled {
+    background: rgba(255, 255, 255, 0.85);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 12px rgba(30, 58, 95, 0.08);
+  }
+
+  /* Scroll-to-top button */
+  .scroll-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #1e3a5f;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 16px rgba(30, 58, 95, 0.25);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease;
+    z-index: 99;
+    pointer-events: none;
+  }
+  .scroll-to-top.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .scroll-to-top:hover {
+    background: #b45309;
+    transform: translateY(-2px);
+  }
+
+  /* Hide page titles (kept in frontmatter for SEO/tab) */
+  .page__title { display: none; }
+
+  /* Accent decorative line for hero */
+  .page__content > p:first-child {
+    font-size: 1.1em;
+    line-height: 1.8;
+    position: relative;
+  }
+
+  /* Paper card styling */
+  .paper-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #1e3a5f;
+    border-radius: 8px;
+    padding: 1.2em 1.5em;
+    margin-bottom: 1.2em;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .paper-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(30, 58, 95, 0.1);
+  }
+  .paper-card p {
+    margin-bottom: 0.4em;
+  }
+  .paper-card .paper-title {
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 1.02em;
+  }
+  .paper-card .paper-authors {
+    color: #64748b;
+    font-size: 0.92em;
+  }
+  .paper-card .paper-venue {
+    color: #b45309;
+    font-style: italic;
+    font-size: 0.9em;
+  }
+  .paper-card .paper-abstract {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), padding 0.4s ease;
+    font-size: 0.9em;
+    color: #475569;
+    line-height: 1.7;
+    padding-top: 0;
+  }
+  .paper-card .paper-abstract.open {
+    max-height: 500px;
+    padding-top: 0.8em;
+  }
+  .paper-card .abstract-toggle {
+    display: inline-block;
+    font-size: 0.82em;
+    color: #1e3a5f;
+    cursor: pointer;
+    border-bottom: 1px dashed #1e3a5f;
+    margin-top: 0.3em;
+    transition: color 0.2s ease;
+    user-select: none;
+  }
+  .paper-card .abstract-toggle:hover {
+    color: #b45309;
+    border-bottom-color: #b45309;
+  }
+
+  /* Subtle pattern background for sidebar on desktop */
+  @media (min-width: 58em) {
+    .sidebar {
+      position: relative;
+    }
+    .sidebar::before {
+      content: "";
+      position: absolute;
+      top: -20px;
+      left: -15px;
+      right: -15px;
+      bottom: -20px;
+      background: radial-gradient(circle at 20% 80%, rgba(30, 58, 95, 0.03) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(180, 83, 9, 0.02) 0%, transparent 50%);
+      border-radius: 16px;
+      z-index: -1;
+      pointer-events: none;
+    }
+  }
+
+  /* Research interests tags */
+  .research-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin: 1em 0 1.5em;
+  }
+  .research-tag {
+    display: inline-block;
+    padding: 0.35em 0.85em;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: #1e3a5f;
+    background: rgba(30, 58, 95, 0.06);
+    border: 1px solid rgba(30, 58, 95, 0.12);
+    border-radius: 100px;
+    transition: all 0.25s ease;
+  }
+  .research-tag:hover {
+    background: rgba(30, 58, 95, 0.12);
+    transform: translateY(-1px);
+  }
+
+  /* Section divider */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    margin: 2.5em 0 1.5em;
+  }
+  .section-divider::before,
+  .section-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e2e8f0;
+  }
+  .section-divider h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+    font-size: 1.15em;
+    white-space: nowrap;
+  }
+
+  /* CV button */
+  .page__content .cv-links a {
+    margin-right: 1.6em;
+    border-bottom: 0;
+    color: #b45309;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .page__content .cv-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  /* document icon */
+  .page__content .cv-links a::before {
+    content: "\f15c";
+    margin-right: 0.45em;
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+  }
+</style>
+
+<!-- tab icon -->
+<link rel="icon" href="{{ site.baseurl }}/images/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="{{ site.baseurl }}/images/favicon.png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{ site.baseurl }}/images/apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="{{ site.baseurl }}/assets/css/academicons.css"/>
+
+<script type="text/x-mathjax-config"> MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "all" } } }); </script>
+<script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      processEscapes: true
+    }
+  });
+</script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/latest.js?config=TeX-MML-AM_CHTML' async></script>
+
+<!-- end custom head snippets -->

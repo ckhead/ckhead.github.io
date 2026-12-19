@@ -1,0 +1,12 @@
+---
+layout: single
+---
+{% comment %} Sub-pages of Research Advice: advice notes and blog posts. "posted" is the blog date. {% endcomment %}
+<p class="article__back"><a href="/research-advice/">&larr; Research Advice</a></p>
+
+<h2 class="work-heading article__title">{{ page.title }}</h2>
+{% if page.posted %}<p class="article__date">{{ page.posted | date: "%B %-d, %Y" }}</p>{% endif %}
+
+<div class="article">
+{{ content }}
+</div>

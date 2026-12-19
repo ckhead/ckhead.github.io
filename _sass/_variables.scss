@@ -1,0 +1,141 @@
+/* ==========================================================================
+   Variables
+   ========================================================================== */
+
+/*
+   Typography
+   ========================================================================== */
+
+$doc-font-size              : 18;
+
+/* paragraph indention */
+$paragraph-indent           : false;
+$indent-var                 : 1.3em;
+
+/* system typefaces */
+$serif                      : "Playfair Display", Georgia, Times, serif;
+$sans-serif                 : "Source Sans 3", -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+$monospace                  : Monaco, Consolas, "Lucida Console", monospace;
+
+/* sans serif typefaces */
+$sans-serif-narrow          : $sans-serif;
+$helvetica                  : Helvetica, "Helvetica Neue", Arial, sans-serif;
+
+/* serif typefaces */
+$georgia                    : Georgia, serif;
+$times                      : Times, serif;
+$bodoni                     : "Bodoni MT", serif;
+$calisto                    : "Calisto MT", serif;
+$garamond                   : Garamond, serif;
+
+$global-font-family         : $sans-serif;
+$header-font-family         : $serif;
+$caption-font-family        : $serif;
+
+/* type scale */
+$type-size-1                : 2.441em;
+$type-size-2                : 1.953em;
+$type-size-3                : 1.563em;
+$type-size-4                : 1.25em;
+$type-size-5                : 1em;
+$type-size-6                : 0.75em;
+$type-size-7                : 0.6875em;
+$type-size-8                : 0.625em;
+
+
+/*
+   Colors
+   ========================================================================== */
+
+$gray                       : #64748b;
+$dark-gray                  : #334155;
+$darker-gray                : #1e293b;
+$light-gray                 : #cbd5e1;
+$lighter-gray               : #f1f5f9;
+
+$body-color                 : #fff;
+$background-color           : #fff;
+$code-background-color      : #f8fafc;
+$code-background-color-dark : $light-gray;
+$text-color                 : $dark-gray;
+$border-color               : #e2e8f0;
+
+$primary-color              : #1e3a5f;
+$accent-color               : #b45309;
+$success-color              : #10b981;
+$warning-color              : #f59e0b;
+$danger-color               : #ef4444;
+$info-color                 : #2563eb;
+
+/* brands */
+$behance-color              : #1769FF;
+$dribbble-color             : #ea4c89;
+$facebook-color             : #3b5998;
+$flickr-color               : #ff0084;
+$foursquare-color           : #0072b1;
+$github-color               : #171516;
+$google-plus-color          : #dd4b39;
+$instagram-color            : #517fa4;
+$lastfm-color               : #d51007;
+$linkedin-color             : #007bb6;
+$pinterest-color            : #cb2027;
+$rss-color                  : #fa9b39;
+$soundcloud-color           : #ff3300;
+$stackoverflow-color        : #fe7a15;
+$tumblr-color               : #32506d;
+$twitter-color              : #55acee;
+$vimeo-color                : #1ab7ea;
+$vine-color                 : #00bf8f;
+$youtube-color              : #bb0000;
+$xing-color                 : #006567;
+
+
+/* links */
+$link-color                 : #1e3a5f;
+$link-color-hover           : $accent-color;
+$link-color-visited         : mix(#fff, $link-color, 15%);
+$masthead-link-color        : $dark-gray;
+$masthead-link-color-hover  : $primary-color;
+
+
+/*
+   Breakpoints
+   ========================================================================== */
+
+@include breakpoint-set("to ems", true);
+
+$small                      : 600px !default;
+$medium                     : 768px !default;
+$medium-wide                : 900px !default;
+$large                      : 925px !default;
+$x-large                    : 1280px !default;
+
+/*
+   Grid
+   ========================================================================== */
+
+$right-sidebar-width-narrow : 0px;
+$right-sidebar-width        : 0px;
+$right-sidebar-width-wide   : 0px;
+
+$susy: (
+  columns: 12,
+  column-width: 120px,
+  gutters: 1/4,
+  math: fluid,
+  output: float,
+  gutter-position: after,
+  container: $large,
+  global-box-sizing: border-box,
+);
+
+
+/*
+   Other
+   ========================================================================== */
+
+$border-radius              : 8px;
+$box-shadow                 : 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+$navicon-width              : 28px;
+$navicon-height             : 4px;
+$global-transition          : all 0.25s ease;

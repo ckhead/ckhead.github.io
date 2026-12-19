@@ -1,0 +1,11 @@
+---
+layout: single
+---
+{% comment %}
+Styling for pages that list papers or chapters. The pages are plain Markdown:
+  ## year or section     ### paper title     normal line: coauthors, journal, links
+"list_style" in a page's header picks the look: years, divided or chapters.
+{% endcomment %}
+<div class="papers papers--{{ page.list_style }}">
+{{ content }}
+</div>

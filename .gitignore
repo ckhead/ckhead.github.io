@@ -1,0 +1,9 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/
+.claude/
+Old_web/
+.DS_Store
+Icon?

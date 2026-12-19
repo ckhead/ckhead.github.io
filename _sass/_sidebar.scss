@@ -1,0 +1,272 @@
+/* ==========================================================================
+   SIDEBAR
+   ========================================================================== */
+
+/*
+   Default
+   ========================================================================== */
+
+.sidebar {
+  -webkit-transform: translate3d(0, 0 , 0);
+          transform: translate3d(0, 0 , 0);
+
+  @include clearfix();
+  margin-bottom: 1em;
+
+  @include breakpoint($large) {
+    @include span(3 of 12);
+    opacity: 1;
+    -webkit-transition: opacity 0.2s ease-in-out;
+            transition: opacity 0.2s ease-in-out;
+
+    &:hover {
+      opacity: 1;
+    }
+  }
+
+  @include breakpoint($x-large) {
+    padding-right: 0;
+  }
+
+  h2, h3, h4, h5, h6 {
+    margin-bottom: 0;
+    font-family: $sans-serif-narrow;
+  }
+
+  h3, h4 {
+    font-size: $type-size-5;
+  }
+
+  p, li {
+    font-family: $sans-serif;
+    font-size: $type-size-6;
+    line-height: 1.5;
+  }
+
+  img {
+    width: 100%;
+  }
+}
+
+.sidebar__right {
+  margin-bottom: 1em;
+
+  @include breakpoint($large) {
+    position: relative;
+    float: right;
+    width: $right-sidebar-width-narrow;
+    margin-left: span(0.5 of 12);
+    z-index: 10;
+  }
+
+  @include breakpoint($x-large) {
+    width: $right-sidebar-width;
+  }
+}
+
+/*
+   Author profile and links
+   ========================================================================== */
+
+.author__avatar {
+  display: table-cell;
+  vertical-align: top;
+  width: 36px;
+
+  @include breakpoint($large) {
+    display: block;
+    width: auto;
+    height: auto;
+  }
+
+  img {
+    max-width: 260px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.12);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+    @include breakpoint($large) {
+      &:hover {
+        transform: scale(1.03);
+        box-shadow: 0 6px 24px rgba(30, 58, 95, 0.18);
+      }
+    }
+  }
+}
+
+.author__content {
+  display: table-cell;
+  vertical-align: top;
+  padding-left: 15px;
+  padding-right: 25px;
+  line-height: 1;
+
+  @include breakpoint($large) {
+    display: block;
+    width: 100%;
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
+
+.author__name {
+  margin: 0;
+  font-family: $header-font-family;
+  font-weight: 600;
+  color: $primary-color;
+  letter-spacing: -0.01em;
+
+  @include breakpoint($large) {
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 1.45rem;
+  }
+}
+.sidebar .author__name {
+  font-family: $header-font-family;
+  font-size: 1.15rem;
+
+  @include breakpoint($large) {
+    font-size: 1.45rem;
+  }
+}
+
+/* larger sidebar text on desktop; .sidebar prefix outranks the p, li defaults */
+.sidebar .author__bio,
+.sidebar .author__urls li,
+.sidebar .author__urls a {
+  @include breakpoint($large) {
+    font-size: 0.95rem;
+  }
+}
+
+.author__bio {
+  margin: 0;
+  color: $gray;
+  font-size: 0.85rem;
+  line-height: 1.6;
+
+  @include breakpoint($large) {
+    margin-top: 6px;
+    margin-bottom: 18px;
+  }
+}
+
+.author__urls-wrapper {
+  position: relative;
+  display: table-cell;
+  vertical-align: middle;
+  font-family: $sans-serif;
+  z-index: 10;
+  position: relative;
+  cursor: pointer;
+
+  li:last-child {
+    a {
+      margin-bottom: 0;
+    }
+  }
+
+  @include breakpoint($large) {
+    display: block;
+  }
+
+  button {
+    margin-bottom: 0;
+
+    @include breakpoint($large) {
+      display: none;
+    }
+  }
+}
+
+.author__urls {
+  display: none;
+  position: absolute;
+  right: 0;
+  margin-top: 15px;
+  padding: 10px;
+  list-style-type: none;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background: #fff;
+  z-index: -1;
+  box-shadow: 0 4px 16px rgba(#000, 0.08);
+  cursor: default;
+
+  @include breakpoint($large) {
+    display: block;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  &:before {
+    display: block;
+    content: "";
+    position: absolute;
+    top: -11px;
+    left: calc(50% - 10px);
+    width: 0;
+    border-style: solid;
+    border-width: 0 10px 10px;
+    border-color: $border-color transparent;
+    z-index: 0;
+
+    @include breakpoint($large) {
+      display: none;
+    }
+  }
+
+  &:after {
+    display: block;
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: calc(50% - 10px);
+    width: 0;
+    border-style: solid;
+    border-width: 0 10px 10px;
+    border-color: #fff transparent;
+    z-index: 1;
+
+    @include breakpoint($large) {
+      display: none;
+    }
+  }
+
+  li {
+    white-space: nowrap;
+
+    i {
+      width: 1.2em;
+      text-align: center;
+    }
+  }
+
+  a {
+    display: block;
+    margin-bottom: 4px;
+    padding: 3px 4px;
+    color: $gray;
+    font-size: 0.82rem;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      color: $primary-color;
+      background-color: $lighter-gray;
+    }
+  }
+
+  li:not(:first-child) {
+    @include breakpoint($large) {
+      border-top: 0;
+    }
+  }
+}
